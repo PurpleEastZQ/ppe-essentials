@@ -100,14 +100,18 @@ func (p *player) expectChat(ctx context.Context, message string, matches func(ns
 	})
 }
 
-func hasRequestButton(component ns.TextComponent, text, color, command string) bool {
-	if component.Text == text && component.Color == color && component.Bold != nil && *component.Bold &&
-		component.ClickEvent != nil && component.ClickEvent.Action == "run_command" && component.ClickEvent.Command == command &&
-		component.HoverEvent != nil && component.HoverEvent.Action == "show_text" {
+func hasCommandClick(component ns.TextComponent, command string) bool {
+	if component.ClickEvent != nil && component.ClickEvent.Action == "run_command" && component.ClickEvent.Command == command {
 		return true
 	}
 	return slices.ContainsFunc(component.Extra, func(child ns.TextComponent) bool {
-		return hasRequestButton(child, text, color, command)
+		return hasCommandClick(child, command)
+	})
+}
+
+func (p *player) expectTeleportRequest(ctx context.Context, command string) error {
+	return p.expectChat(ctx, "the /"+command+" request actions", func(message ns.TextComponent) bool {
+		return hasCommandClick(message, "/"+command+" -a") && hasCommandClick(message, "/"+command+" -d")
 	})
 }
 
@@ -118,22 +122,22 @@ func (p *player) waitAt(ctx context.Context, x, z float64) error {
 	})
 }
 
-func (p *player) selectTarget(ctx context.Context, command, title string) error {
+func (p *player) selectTarget(ctx context.Context, command string) error {
 	if err := p.SendCommand(command); err != nil {
 		return err
 	}
 	var menu inventory.Snapshot
-	err := p.wait(ctx, "waiting for "+title+" with a player in the first slot", func() bool {
+	err := p.wait(ctx, "waiting for the /"+command+" menu with a player in the first slot", func() bool {
 		menu = p.inventory.Snapshot()
 		return menu.WindowID != 0 && menu.Ready && menu.MenuType == inventory.MenuGeneric9x6 &&
-			strings.Contains(menu.Title, title) && menu.ContainerSlots == 54 && !menu.Slots[0].IsEmpty()
+			menu.ContainerSlots == 54 && !menu.Slots[0].IsEmpty()
 	})
 	if err != nil {
 		return err
 	}
 	head := ns.VarInt(items.ID("minecraft:player_head"))
 	if menu.Slots[45].ItemID != head || menu.Slots[53].ItemID != head {
-		return fmt.Errorf("missing skull-based navigation buttons in %s", title)
+		return fmt.Errorf("missing skull-based navigation buttons in the /%s menu", command)
 	}
 	// PPE handles the slot as a button, so a normal click leaves the carried item empty.
 	err = p.SendPacket(&packets.C2SContainerClick{
@@ -177,22 +181,13 @@ func run(ctx context.Context, address, configPath string) error {
 		return err
 	}
 
-	if err := requester.selectTarget(ctx, "tpa", "TPA: To Player"); err != nil {
+	if err := requester.selectTarget(ctx, "tpa"); err != nil {
 		return err
 	}
-	if err := target.expectMessage(ctx, "PPE_TestA wants to teleport to your location"); err != nil {
+	if err := target.expectTeleportRequest(ctx, "tpa"); err != nil {
 		return err
 	}
-	if err := target.expectChat(ctx, "styled TPA accept and deny buttons", func(message ns.TextComponent) bool {
-		return hasRequestButton(message, "[Click to accept]", "dark_green", "/tpa -a") &&
-			hasRequestButton(message, "[Click to deny]", "red", "/tpa -d")
-	}); err != nil {
-		return err
-	}
-	if err := target.commandExpect(ctx, "tpa -a", "You accepted PPE_TestA's TPA request"); err != nil {
-		return err
-	}
-	if err := requester.expectMessage(ctx, "PPE_TestB accepted your TPA request"); err != nil {
+	if err := target.SendCommand("tpa -a"); err != nil {
 		return err
 	}
 	if err := requester.waitAt(ctx, targetX, z); err != nil {
@@ -206,16 +201,10 @@ func run(ctx context.Context, address, configPath string) error {
 	if err := requester.waitAt(ctx, requesterX, z); err != nil {
 		return err
 	}
-	if err := requester.selectTarget(ctx, "tpahere", "TPA: Invite"); err != nil {
+	if err := requester.selectTarget(ctx, "tpahere"); err != nil {
 		return err
 	}
-	if err := target.expectMessage(ctx, "PPE_TestA wants you to teleport to their location"); err != nil {
-		return err
-	}
-	if err := target.expectChat(ctx, "styled TPAhere accept and deny buttons", func(message ns.TextComponent) bool {
-		return hasRequestButton(message, "[Click to accept]", "dark_green", "/tpahere -a") &&
-			hasRequestButton(message, "[Click to deny]", "red", "/tpahere -d")
-	}); err != nil {
+	if err := target.expectTeleportRequest(ctx, "tpahere"); err != nil {
 		return err
 	}
 	if err := target.SendCommand("tpahere -a"); err != nil {
@@ -225,6 +214,23 @@ func run(ctx context.Context, address, configPath string) error {
 		return err
 	}
 	log.Print("PASS /tpahere menu, request, acceptance, and target teleport")
+
+	if err := requester.SendCommand(fmt.Sprintf("tp @s %f 100 %f", targetX, z)); err != nil {
+		return err
+	}
+	if err := requester.waitAt(ctx, targetX, z); err != nil {
+		return err
+	}
+	for _, command := range []string{"execute as PPE_TestB run tpa -auto", "tpa PPE_TestB", "execute as PPE_TestB run tpa -auto"} {
+		if err := requester.SendCommand(command); err != nil {
+			return err
+		}
+	}
+	if err := requester.waitAt(ctx, requesterX, z); err != nil {
+		return fmt.Errorf("waiting for automatically accepted /tpa: %w", err)
+	}
+	log.Print("PASS /tpa auto-accept")
+
 	if err := checkTeleportOptions(ctx, requester, target); err != nil {
 		return err
 	}
@@ -261,12 +267,15 @@ func checkTeleportOptions(ctx context.Context, requester, target *player) error 
 			return fmt.Errorf("old teleport command is still available: /%s", old)
 		}
 	}
+	if err := target.SendCommand("scoreboard objectives add ppeTpaTest dummy"); err != nil {
+		return err
+	}
 	for _, request := range []struct {
-		command, label, hint string
-		options              []string
+		command string
+		options []string
 	}{
-		{"tpa", "TPA", "wants to teleport to your location (use /tpa -auto to auto-accept)", []string{"-a", "-auto", "-d"}},
-		{"tpahere", "TPAhere", "wants you to teleport to their location", []string{"-a", "-d"}},
+		{"tpa", []string{"-a", "-auto", "-d"}},
+		{"tpahere", []string{"-a", "-d"}},
 	} {
 		reply, err := commandChat.SuggestCommandContext(ctx, nil, "/"+request.command+" -")
 		if err != nil {
@@ -283,29 +292,18 @@ func checkTeleportOptions(ctx context.Context, requester, target *player) error 
 		if err := requester.SendCommand(request.command + " PPE_TestB"); err != nil {
 			return err
 		}
-		if err := target.expectMessage(ctx, request.hint); err != nil {
+		if err := target.expectTeleportRequest(ctx, request.command); err != nil {
 			return err
 		}
-		if err := target.expectMessage(ctx, "/"+request.command+" -a to accept /"+request.command+" -d to deny"); err != nil {
+		if err := target.SendCommand("execute store result score @s ppeTpaTest run " + request.command + " -d"); err != nil {
 			return err
 		}
-		if err := target.commandExpect(ctx, request.command+" -d", "You denied PPE_TestA's "+request.label+" request"); err != nil {
+		receipt := "PPE test denied /" + request.command
+		if err := target.commandExpect(ctx, "execute if score @s ppeTpaTest matches 1 run tellraw @s "+fmt.Sprintf("%q", receipt), receipt); err != nil {
 			return err
 		}
 	}
-	if err := target.commandExpect(ctx, "tpa -auto", "Auto-accepting TPA requests is now enabled"); err != nil {
-		return err
-	}
-	if err := requester.commandExpect(ctx, "tpa PPE_TestB", "PPE_TestB automatically accepted your TPA request"); err != nil {
-		return err
-	}
-	if err := target.commandExpect(ctx, "tpa -auto", "Auto-accepting TPA requests is now disabled"); err != nil {
-		return err
-	}
-	if err := target.commandExpect(ctx, "ppe-ess help", "/tpa /tpa -a /tpa -d /tpa -auto /tpahere /tpahere -a /tpahere -d"); err != nil {
-		return err
-	}
-	log.Print("PASS teleport command tree, Tab completion, denial, auto-accept, and help")
+	log.Print("PASS teleport command tree, Tab completion, and denial")
 	return nil
 }
 

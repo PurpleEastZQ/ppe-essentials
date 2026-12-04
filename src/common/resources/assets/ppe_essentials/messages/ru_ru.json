@@ -1,7 +1,7 @@
 {
   "ppe_essentials.request.accept": {"text": "[Нажмите, чтобы принять]", "color": "dark_green", "bold": true},
   "ppe_essentials.request.accept.tooltip": {"text": "Нажмите, чтобы выполнить", "color": "dark_green", "bold": true},
-  "ppe_essentials.request.deny": {"text": "[Нажмите, чтобы отклонить]", "color": "dark_green", "bold": true},
+  "ppe_essentials.request.deny": {"text": "[Нажмите, чтобы отклонить]", "color": "red", "bold": true},
   "ppe_essentials.request.deny.tooltip": {"text": "Нажмите, чтобы выполнить", "color": "dark_green", "bold": true},
   "ppe_essentials.teleport.missing_dimension": {"text": "Целевое измерение не существует, телепортация не удалась", "color": "red"},
   "ppe_essentials.teleport.request.self_disabled": {"text": "Запросы телепортации самому себе отключены", "color": "red"},
@@ -30,11 +30,9 @@
   ]},
   "ppe_essentials.tpa.request.commands": {"text": "", "extra": [
     {"text": "(или ", "color": "gray"},
-    {"text": "/tpa -a", "color": "gold"},
-    {"text": " принять", "color": "dark_green"},
+    {"text": "/tpa -a принять", "color": "dark_green"},
     {"text": " ", "color": "gray"},
-    {"text": "/tpa -d", "color": "gold"},
-    {"text": " отклонить", "color": "red"},
+    {"text": "/tpa -d отклонить", "color": "red"},
     {"text": ")", "color": "gray"}
   ]},
   "ppe_essentials.tpa.request.sender": {"text": "", "extra": [
@@ -106,11 +104,9 @@
   ]},
   "ppe_essentials.tpahere.request.commands": {"text": "", "extra": [
     {"text": "(или ", "color": "gray"},
-    {"text": "/tpahere -a", "color": "gold"},
-    {"text": " принять", "color": "dark_green"},
+    {"text": "/tpahere -a принять", "color": "dark_green"},
     {"text": " ", "color": "gray"},
-    {"text": "/tpahere -d", "color": "gold"},
-    {"text": " отклонить", "color": "red"},
+    {"text": "/tpahere -d отклонить", "color": "red"},
     {"text": ")", "color": "gray"}
   ]},
   "ppe_essentials.tpahere.request.sender": {"text": "", "extra": [

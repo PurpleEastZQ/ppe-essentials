@@ -1,7 +1,7 @@
 {
   "ppe_essentials.request.accept": {"text": "[クリックして承認]", "color": "dark_green", "bold": true},
   "ppe_essentials.request.accept.tooltip": {"text": "クリックして実行", "color": "dark_green", "bold": true},
-  "ppe_essentials.request.deny": {"text": "[クリックして拒否]", "color": "dark_green", "bold": true},
+  "ppe_essentials.request.deny": {"text": "[クリックして拒否]", "color": "red", "bold": true},
   "ppe_essentials.request.deny.tooltip": {"text": "クリックして実行", "color": "dark_green", "bold": true},
   "ppe_essentials.teleport.missing_dimension": {"text": "対象のディメンションが存在しないため、テレポートできません", "color": "red"},
   "ppe_essentials.teleport.request.self_disabled": {"text": "自分自身へのテレポートリクエストは無効です", "color": "red"},
@@ -30,11 +30,9 @@
   ]},
   "ppe_essentials.tpa.request.commands": {"text": "", "extra": [
     {"text": "(または ", "color": "gray"},
-    {"text": "/tpa -a", "color": "gold"},
-    {"text": " で承認", "color": "dark_green"},
+    {"text": "/tpa -a で承認", "color": "dark_green"},
     {"text": " ", "color": "gray"},
-    {"text": "/tpa -d", "color": "gold"},
-    {"text": " で拒否", "color": "red"},
+    {"text": "/tpa -d で拒否", "color": "red"},
     {"text": ")", "color": "gray"}
   ]},
   "ppe_essentials.tpa.request.sender": {"text": "", "extra": [
@@ -107,11 +105,9 @@
   ]},
   "ppe_essentials.tpahere.request.commands": {"text": "", "extra": [
     {"text": "(または ", "color": "gray"},
-    {"text": "/tpahere -a", "color": "gold"},
-    {"text": " で承認", "color": "dark_green"},
+    {"text": "/tpahere -a で承認", "color": "dark_green"},
     {"text": " ", "color": "gray"},
-    {"text": "/tpahere -d", "color": "gold"},
-    {"text": " で拒否", "color": "red"},
+    {"text": "/tpahere -d で拒否", "color": "red"},
     {"text": ")", "color": "gray"}
   ]},
   "ppe_essentials.tpahere.request.sender": {"text": "", "extra": [

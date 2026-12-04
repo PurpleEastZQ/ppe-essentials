@@ -1,7 +1,7 @@
 {
   "ppe_essentials.request.accept": {"text": "[点击接受]", "color": "dark_green", "bold": true},
   "ppe_essentials.request.accept.tooltip": {"text": "点击执行", "color": "dark_green", "bold": true},
-  "ppe_essentials.request.deny": {"text": "[点击拒绝]", "color": "dark_green", "bold": true},
+  "ppe_essentials.request.deny": {"text": "[点击拒绝]", "color": "red", "bold": true},
   "ppe_essentials.request.deny.tooltip": {"text": "点击执行", "color": "dark_green", "bold": true},
   "ppe_essentials.teleport.missing_dimension": {"text": "目标维度不存在，无法传送", "color": "red"},
   "ppe_essentials.teleport.request.self_disabled": {"text": "服务器已禁止向自己发送传送请求", "color": "red"},
@@ -31,11 +31,9 @@
   ]},
   "ppe_essentials.tpa.request.commands": {"text": "", "extra": [
     {"text": "(或 ", "color": "gray"},
-    {"text": "/tpa -a", "color": "gold"},
-    {"text": " 接受", "color": "dark_green"},
+    {"text": "/tpa -a 接受", "color": "dark_green"},
     {"text": " ", "color": "gray"},
-    {"text": "/tpa -d", "color": "gold"},
-    {"text": " 拒绝", "color": "red"},
+    {"text": "/tpa -d 拒绝", "color": "red"},
     {"text": ")", "color": "gray"}
   ]},
   "ppe_essentials.tpa.request.sender": {"text": "", "extra": [
@@ -112,11 +110,9 @@
   ]},
   "ppe_essentials.tpahere.request.commands": {"text": "", "extra": [
     {"text": "(或 ", "color": "gray"},
-    {"text": "/tpahere -a", "color": "gold"},
-    {"text": " 接受", "color": "dark_green"},
+    {"text": "/tpahere -a 接受", "color": "dark_green"},
     {"text": " ", "color": "gray"},
-    {"text": "/tpahere -d", "color": "gold"},
-    {"text": " 拒绝", "color": "red"},
+    {"text": "/tpahere -d 拒绝", "color": "red"},
     {"text": ")", "color": "gray"}
   ]},
   "ppe_essentials.tpahere.request.sender": {"text": "", "extra": [

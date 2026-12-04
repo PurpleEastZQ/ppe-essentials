@@ -25,7 +25,7 @@ public final class PpeConfig {
     private static final ValueDefinition MESSAGE_PREFIX_ENABLED = booleanValue(
             "messagePrefixEnabled",
             false,
-            " Whether mod messages should include the [PPE] prefix."
+            " Whether mod messages should include the [ESS] prefix."
     );
     private static final ValueDefinition FIRST_JOIN_NOTICE = booleanValue(
             "firstJoinNotice",
