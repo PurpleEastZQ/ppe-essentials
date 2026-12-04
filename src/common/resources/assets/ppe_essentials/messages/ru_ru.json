@@ -1,25 +1,28 @@
 {
   "ppe_essentials.request.accept": {"text": "[Нажмите, чтобы принять]", "color": "dark_green", "bold": true},
-  "ppe_essentials.request.accept.tooltip": {"text": "Нажмите, чтобы принять!", "color": "dark_green", "bold": true},
-  "ppe_essentials.request.deny": {"text": "[Нажмите, чтобы отклонить]", "color": "red", "bold": true},
-  "ppe_essentials.request.deny.tooltip": {"text": "Нажмите, чтобы отклонить!", "color": "red", "bold": true},
+  "ppe_essentials.request.accept.tooltip": {"text": "Нажмите, чтобы выполнить", "color": "dark_green", "bold": true},
+  "ppe_essentials.request.deny": {"text": "[Нажмите, чтобы отклонить]", "color": "dark_green", "bold": true},
+  "ppe_essentials.request.deny.tooltip": {"text": "Нажмите, чтобы выполнить", "color": "dark_green", "bold": true},
   "ppe_essentials.teleport.missing_dimension": {"text": "Целевое измерение не существует, телепортация не удалась", "color": "red"},
   "ppe_essentials.teleport.request.self_disabled": {"text": "Запросы телепортации самому себе отключены", "color": "red"},
-  "ppe_essentials.teleport.request.response_unavailable": {"text": "%1$s не может использовать необходимые команды принятия и отклонения", "color": "red"},
+  "ppe_essentials.teleport.request.response_unavailable": {"text": "", "extra": [
+    {"text": "%1$s", "color": "gold"},
+    {"text": " не может использовать необходимые команды принятия и отклонения", "color": "red"}
+  ]},
   "ppe_essentials.tpa.auto.target": {"text": "", "extra": [
     {"text": "Вы автоматически приняли ", "color": "green"},
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запрос от ", "color": "green"},
-    {"text": "%1$s", "color": "aqua"}
+    {"text": "%1$s", "color": "gold"}
   ]},
   "ppe_essentials.tpa.auto.sender": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
+    {"text": "%1$s ", "color": "gold"},
     {"text": "автоматически принял ваш ", "color": "green"},
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запрос", "color": "green"}
   ]},
   "ppe_essentials.tpa.request.target": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
+    {"text": "%1$s ", "color": "gold"},
     {"text": "хочет телепортироваться к вам ", "color": "green"},
     {"text": "(используйте ", "color": "gray"},
     {"text": "/tpa -auto ", "color": "gold"},
@@ -27,146 +30,154 @@
   ]},
   "ppe_essentials.tpa.request.commands": {"text": "", "extra": [
     {"text": "(или ", "color": "gray"},
-    {"text": "/tpa -a принять", "color": "dark_green"},
+    {"text": "/tpa -a", "color": "gold"},
+    {"text": " принять", "color": "dark_green"},
     {"text": " ", "color": "gray"},
-    {"text": "/tpa -d отклонить", "color": "red"},
+    {"text": "/tpa -d", "color": "gold"},
+    {"text": " отклонить", "color": "red"},
     {"text": ")", "color": "gray"}
   ]},
   "ppe_essentials.tpa.request.sender": {"text": "", "extra": [
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запрос отправлен игроку ", "color": "green"},
-    {"text": "%1$s", "color": "aqua"},
+    {"text": "%1$s", "color": "gold"},
     {"text": ", действует ", "color": "green"},
-    {"text": "%2$s секунд", "color": "yellow"}
+    {"text": "%2$s секунд", "color": "gold"}
   ]},
   "ppe_essentials.tpa.request.busy": {"text": "", "extra": [
     {"text": "У этого игрока уже есть ожидающий ", "color": "red"},
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запрос", "color": "red"}
   ]},
   "ppe_essentials.tpa.timeout.sender": {"text": "", "extra": [
     {"text": "Другой игрок слишком долго не принимал ваш ", "color": "red"},
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запрос, поэтому он был автоматически отклонён", "color": "red"}
   ]},
   "ppe_essentials.tpa.timeout.target": {"text": "", "extra": [
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запрос истёк", "color": "red"}
   ]},
   "ppe_essentials.tpa.accept.target": {"text": "", "extra": [
     {"text": "Вы приняли ", "color": "green"},
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запрос от ", "color": "green"},
-    {"text": "%1$s", "color": "aqua"}
+    {"text": "%1$s", "color": "gold"}
   ]},
   "ppe_essentials.tpa.accept.sender": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
+    {"text": "%1$s ", "color": "gold"},
     {"text": "принял ваш ", "color": "green"},
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запрос", "color": "green"}
   ]},
   "ppe_essentials.tpa.accept.none": {"text": "", "extra": [
     {"text": "Нет ожидающего ", "color": "red"},
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запроса", "color": "red"}
   ]},
   "ppe_essentials.tpa.deny.target": {"text": "", "extra": [
     {"text": "Вы отклонили ", "color": "red"},
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запрос от ", "color": "red"},
-    {"text": "%1$s", "color": "aqua"}
+    {"text": "%1$s", "color": "gold"}
   ]},
   "ppe_essentials.tpa.deny.sender": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
+    {"text": "%1$s ", "color": "gold"},
     {"text": "отклонил ваш ", "color": "red"},
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запрос :(", "color": "red"}
   ]},
   "ppe_essentials.tpa.deny.none": {"text": "Нет ожидающего запроса на телепортацию", "color": "red"},
   "ppe_essentials.tpaauto.enabled": {"text": "", "extra": [
     {"text": "Автопринятие ", "color": "green"},
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запросов теперь ", "color": "green"},
-    {"text": "включено", "color": "dark_green", "bold": true}
+    {"text": "включено", "color": "gold"}
   ]},
   "ppe_essentials.tpaauto.disabled": {"text": "", "extra": [
     {"text": "Автопринятие ", "color": "green"},
-    {"text": "TPA", "color": "yellow"},
+    {"text": "TPA", "color": "gold"},
     {"text": "-запросов теперь ", "color": "green"},
-    {"text": "выключено", "color": "red", "bold": true}
+    {"text": "выключено", "color": "gold"}
   ]},
   "ppe_essentials.tpahere.request.target": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
+    {"text": "%1$s ", "color": "gold"},
     {"text": "хочет, чтобы вы телепортировались к нему", "color": "green"}
   ]},
   "ppe_essentials.tpahere.request.commands": {"text": "", "extra": [
     {"text": "(или ", "color": "gray"},
-    {"text": "/tpahere -a принять", "color": "dark_green"},
+    {"text": "/tpahere -a", "color": "gold"},
+    {"text": " принять", "color": "dark_green"},
     {"text": " ", "color": "gray"},
-    {"text": "/tpahere -d отклонить", "color": "red"},
+    {"text": "/tpahere -d", "color": "gold"},
+    {"text": " отклонить", "color": "red"},
     {"text": ")", "color": "gray"}
   ]},
   "ppe_essentials.tpahere.request.sender": {"text": "", "extra": [
-    {"text": "TPAhere", "color": "yellow"},
+    {"text": "TPAhere", "color": "gold"},
     {"text": "-запрос отправлен игроку ", "color": "green"},
-    {"text": "%1$s", "color": "aqua"},
+    {"text": "%1$s", "color": "gold"},
     {"text": ", действует ", "color": "green"},
-    {"text": "%2$s секунд", "color": "yellow"}
+    {"text": "%2$s секунд", "color": "gold"}
   ]},
   "ppe_essentials.tpahere.request.busy": {"text": "", "extra": [
     {"text": "У этого игрока уже есть ожидающий ", "color": "red"},
-    {"text": "TPAhere", "color": "yellow"},
+    {"text": "TPAhere", "color": "gold"},
     {"text": "-запрос", "color": "red"}
   ]},
   "ppe_essentials.tpahere.timeout.sender": {"text": "", "extra": [
     {"text": "Другой игрок слишком долго не принимал ваш ", "color": "red"},
-    {"text": "TPAhere", "color": "yellow"},
+    {"text": "TPAhere", "color": "gold"},
     {"text": "-запрос, поэтому он был автоматически отклонён", "color": "red"}
   ]},
   "ppe_essentials.tpahere.timeout.target": {"text": "", "extra": [
-    {"text": "TPAhere", "color": "yellow"},
+    {"text": "TPAhere", "color": "gold"},
     {"text": "-запрос истёк", "color": "red"}
   ]},
   "ppe_essentials.tpahere.accept.target": {"text": "", "extra": [
     {"text": "Вы приняли ", "color": "green"},
-    {"text": "TPAhere", "color": "yellow"},
+    {"text": "TPAhere", "color": "gold"},
     {"text": "-запрос от ", "color": "green"},
-    {"text": "%1$s", "color": "aqua"}
+    {"text": "%1$s", "color": "gold"}
   ]},
   "ppe_essentials.tpahere.accept.sender": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
+    {"text": "%1$s ", "color": "gold"},
     {"text": "принял ваш ", "color": "green"},
-    {"text": "TPAhere", "color": "yellow"},
+    {"text": "TPAhere", "color": "gold"},
     {"text": "-запрос", "color": "green"}
   ]},
   "ppe_essentials.tpahere.accept.none": {"text": "", "extra": [
     {"text": "Нет ожидающего ", "color": "red"},
-    {"text": "TPAhere", "color": "yellow"},
+    {"text": "TPAhere", "color": "gold"},
     {"text": "-запроса", "color": "red"}
   ]},
   "ppe_essentials.tpahere.deny.target": {"text": "", "extra": [
     {"text": "Вы отклонили ", "color": "red"},
-    {"text": "TPAhere", "color": "yellow"},
+    {"text": "TPAhere", "color": "gold"},
     {"text": "-запрос от ", "color": "red"},
-    {"text": "%1$s", "color": "aqua"}
+    {"text": "%1$s", "color": "gold"}
   ]},
   "ppe_essentials.tpahere.deny.sender": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
+    {"text": "%1$s ", "color": "gold"},
     {"text": "отклонил ваш ", "color": "red"},
-    {"text": "TPAhere", "color": "yellow"},
+    {"text": "TPAhere", "color": "gold"},
     {"text": "-запрос :(", "color": "red"}
   ]},
   "ppe_essentials.tpahere.deny.none": {"text": "", "extra": [
     {"text": "Нет ожидающего ", "color": "red"},
-    {"text": "TPAhere", "color": "yellow"},
+    {"text": "TPAhere", "color": "gold"},
     {"text": "-запроса", "color": "red"}
   ]},
   "ppe_essentials.teleport_menu.tpa.title": {"text": "", "extra": [
-    {"text": "Телепорт: К игроку ", "color": "dark_green", "bold": true},
+    {"text": "Телепорт", "color": "dark_purple", "bold": true},
+    {"text": " » ", "color": "dark_gray", "bold": true},
+    {"text": "К игроку ", "color": "dark_green", "bold": true},
     {"text": "Страница: %1$s / %2$s", "color": "dark_gray", "bold": true}
   ]},
   "ppe_essentials.teleport_menu.tpahere.title": {"text": "", "extra": [
-    {"text": "Телепорт: Пригласить игрока ", "color": "dark_green", "bold": true},
+    {"text": "Телепорт", "color": "dark_purple", "bold": true},
+    {"text": " » ", "color": "dark_gray", "bold": true},
+    {"text": "Пригласить игрока ", "color": "dark_green", "bold": true},
     {"text": "Страница: %1$s / %2$s", "color": "dark_gray", "bold": true}
   ]},
   "ppe_essentials.teleport_menu.blank": {"text": " "},
@@ -176,31 +187,31 @@
   "ppe_essentials.teleport_menu.player.tpahere": {"text": "Нажмите, чтобы пригласить игрока к себе", "color": "yellow"},
   "ppe_essentials.teleport_menu.player.offline": {"text": "Игрок вышел; обновите список игроков", "color": "red"},
   "ppe_essentials.teleport_menu.auto.enabled.name": {"text": "", "extra": [
-    {"text": "Автопринятие ", "color": "green"},
-    {"text": "TPA", "color": "yellow", "bold": true},
-    {"text": ": Включено", "color": "green"}
+    {"text": "Автопринятие ", "color": "green", "bold": true},
+    {"text": "TPA", "color": "gold"},
+    {"text": ": Включено", "color": "green", "bold": true}
   ]},
   "ppe_essentials.teleport_menu.auto.disabled.name": {"text": "", "extra": [
-    {"text": "Автопринятие ", "color": "green"},
-    {"text": "TPA", "color": "yellow", "bold": true},
-    {"text": ": ", "color": "green"},
-    {"text": "Выключено", "color": "red"}
+    {"text": "Автопринятие ", "color": "red", "bold": true},
+    {"text": "TPA", "color": "gold"},
+    {"text": ": ", "color": "red", "bold": true},
+    {"text": "Выключено", "color": "red", "bold": true}
   ]},
   "ppe_essentials.teleport_menu.auto.description": {"text": "", "extra": [
     {"text": "Автоматически принимать запросы ", "color": "gray"},
-    {"text": "TPA", "color": "yellow", "bold": true}
+    {"text": "TPA", "color": "gold"}
   ]},
   "ppe_essentials.teleport_menu.auto.disable": {"text": "Нажмите, чтобы выключить автопринятие", "color": "yellow"},
   "ppe_essentials.teleport_menu.auto.enable": {"text": "Нажмите, чтобы включить автопринятие", "color": "yellow"},
-  "ppe_essentials.teleport_menu.previous.name": {"text": "Предыдущая страница", "color": "yellow"},
-  "ppe_essentials.teleport_menu.next.name": {"text": "Следующая страница", "color": "yellow"},
+  "ppe_essentials.teleport_menu.previous.name": {"text": "Предыдущая страница", "color": "light_purple"},
+  "ppe_essentials.teleport_menu.next.name": {"text": "Следующая страница", "color": "light_purple"},
   "ppe_essentials.teleport_menu.page": {"text": "Страница %1$s", "color": "gray"},
-  "ppe_essentials.teleport_menu.close": {"text": "Закрыть меню", "color": "red"},
-  "ppe_essentials.teleport_menu.refresh.name": {"text": "Обновить список игроков", "color": "yellow"},
+  "ppe_essentials.teleport_menu.close": {"text": "Закрыть меню", "color": "red", "bold": true},
+  "ppe_essentials.teleport_menu.refresh.name": {"text": "Обновить список игроков", "color": "yellow", "bold": true},
   "ppe_essentials.teleport_menu.refresh.description": {"text": "Заново загрузить игроков в сети", "color": "gray"},
   "ppe_essentials.rtp.cooldown": {"text": "", "extra": [
     {"text": "Подождите ", "color": "red"},
-    {"text": "%1$s секунд", "color": "yellow"},
+    {"text": "%1$s секунд", "color": "gold"},
     {"text": " перед повторным использованием", "color": "red"}
   ]},
   "ppe_essentials.rtp.none": {"text": "Не удалось найти безопасное место для телепортации.", "color": "red"},
@@ -226,46 +237,47 @@
   ]},
   "ppe_essentials.delhome.success": {"text": "", "extra": [
     {"text": "Ваш дом ", "color": "green"},
-    {"text": "удалён", "color": "red", "bold": true}
+    {"text": "удалён", "color": "gold"}
   ]},
   "ppe_essentials.delhome.none": {"text": "Вы не установили дом", "color": "red"},
   "ppe_essentials.home.success": {"text": "Телепортировано к вашему дому", "color": "green"},
   "ppe_essentials.home.title": {"text": "Добро пожаловать домой", "color": "green"},
-  "ppe_essentials.home.subtitle": {"text": "%1$s", "color": "aqua"},
+  "ppe_essentials.home.subtitle": {"text": "%1$s", "color": "gold"},
   "ppe_essentials.home.none": {"text": "", "extra": [
     {"text": "Вы не установили дом, используйте ", "color": "red"},
     {"text": "/home set", "color": "gold"},
     {"text": ", чтобы сделать это", "color": "red"}
   ]},
   "ppe_essentials.suicide.broadcast": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
+    {"text": "%1$s ", "color": "gold"},
     {"text": "больше не смог продолжать", "color": "gray"}
   ]},
   "ppe_essentials.trash.title": {"text": "очищается при закрытии", "color": "red", "bold": true},
   "ppe_essentials.warp.success": {"text": "", "extra": [
     {"text": "Телепортация к ", "color": "green"},
-    {"text": "%1$s", "color": "yellow"}
+    {"text": "%1$s", "color": "gold"}
   ]},
+  "ppe_essentials.warp.name_required": {"text": "Укажите название точки телепортации", "color": "red"},
   "ppe_essentials.warp.none": {"text": "", "extra": [
     {"text": "Такого варпа нет: ", "color": "red"},
-    {"text": "%1$s", "color": "yellow"}
+    {"text": "%1$s", "color": "gold"}
   ]},
   "ppe_essentials.setwarp.success": {"text": "", "extra": [
     {"text": "Варп ", "color": "green"},
-    {"text": "%1$s ", "color": "yellow"},
+    {"text": "%1$s ", "color": "gold"},
     {"text": "установлен", "color": "green"}
   ]},
   "ppe_essentials.delwarp.success": {"text": "", "extra": [
     {"text": "Варп ", "color": "green"},
-    {"text": "%1$s ", "color": "yellow"},
-    {"text": "удалён", "color": "red", "bold": true}
+    {"text": "%1$s ", "color": "gold"},
+    {"text": "удалён", "color": "gold"}
   ]},
   "ppe_essentials.delwarp.none": {"text": "", "extra": [
     {"text": "Такого варпа нет: ", "color": "red"},
-    {"text": "%1$s", "color": "yellow"}
+    {"text": "%1$s", "color": "gold"}
   ]},
   "ppe_essentials.first_join.notice": {"text": "", "extra": [
-    {"text": "PPE Essentials ", "color": "light_purple"},
+    {"text": "PPE Essentials ", "color": "#F378F3"},
     {"text": "установлен. Вы можете использовать команды вроде ", "color": "green"},
     {"text": "/home /tpa", "color": "gold"},
     {"text": ". Используйте ", "color": "green"},
@@ -273,10 +285,10 @@
     {"text": "для списка команд ", "color": "green"},
     {"text": "[Нажмите, чтобы открыть]", "color": "dark_green", "bold": true}
   ]},
-  "ppe_essentials.first_join.notice.tooltip": {"text": "Открыть помощь PPE Essentials", "color": "dark_green", "bold": true},
+  "ppe_essentials.first_join.notice.tooltip": {"text": "Нажмите, чтобы выполнить", "color": "dark_green", "bold": true},
   "ppe_essentials.help.header": {"text": "", "extra": [
-    {"text": "PPE Essentials ", "color": "light_purple"},
-    {"text": "команды:", "color": "green"}
+    {"text": "PPE Essentials команды", "color": "dark_aqua", "bold": true},
+    {"text": " »", "color": "dark_gray", "bold": true}
   ]},
   "ppe_essentials.help.teleport": {"text": "Телепорт: ", "color": "gray"},
   "ppe_essentials.help.home": {"text": "Дома и варпы: ", "color": "gray"},
@@ -284,64 +296,64 @@
   "ppe_essentials.help.op": {"text": "Админ: ", "color": "gray"},
   "ppe_essentials.reset.all.success": {"text": "", "extra": [
     {"text": "Все данные игроков ", "color": "green"},
-    {"text": "очищены", "color": "red", "bold": true}
+    {"text": "очищены", "color": "gold"}
   ]},
   "ppe_essentials.reset.notice.success": {"text": "", "extra": [
     {"text": "Данные триггеров уведомлений ", "color": "green"},
-    {"text": "очищены", "color": "red", "bold": true}
+    {"text": "очищены", "color": "gold"}
   ]},
   "ppe_essentials.repeat.none": {"text": "У вас нет истории команд", "color": "red"},
   "ppe_essentials.repeat.blocked": {"text": "", "extra": [
     {"text": "Нельзя указать команду ", "color": "red"},
-    {"text": "repeat", "color": "yellow"}
+    {"text": "repeat", "color": "gold"}
   ]},
   "ppe_essentials.heal.success": {"text": "", "extra": [
     {"text": "Игрок ", "color": "green"},
-    {"text": "%1$s ", "color": "aqua"},
+    {"text": "%1$s ", "color": "gold"},
     {"text": "исцелён", "color": "green"}
   ]},
   "ppe_essentials.heal.target": {"text": "", "extra": [
     {"text": "Вас исцелил ", "color": "green"},
-    {"text": "%1$s", "color": "aqua"}
+    {"text": "%1$s", "color": "gold"}
   ]},
   "ppe_essentials.fly.enabled": {"text": "", "extra": [
     {"text": "Полёт для ", "color": "green"},
-    {"text": "%1$s ", "color": "aqua"},
-    {"text": "включён", "color": "dark_green", "bold": true}
+    {"text": "%1$s ", "color": "gold"},
+    {"text": "включён", "color": "gold"}
   ]},
   "ppe_essentials.fly.disabled": {"text": "", "extra": [
     {"text": "Полёт для ", "color": "green"},
-    {"text": "%1$s ", "color": "aqua"},
-    {"text": "выключен", "color": "red", "bold": true}
+    {"text": "%1$s ", "color": "gold"},
+    {"text": "выключен", "color": "gold"}
   ]},
   "ppe_essentials.fly.target.enabled": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
-    {"text": "включил", "color": "dark_green", "bold": true},
+    {"text": "%1$s ", "color": "gold"},
+    {"text": "включил", "color": "gold"},
     {"text": " вам полёт", "color": "green"}
   ]},
   "ppe_essentials.fly.target.disabled": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
-    {"text": "выключил", "color": "red", "bold": true},
+    {"text": "%1$s ", "color": "gold"},
+    {"text": "выключил", "color": "gold"},
     {"text": " вам полёт", "color": "green"}
   ]},
   "ppe_essentials.god.enabled": {"text": "", "extra": [
     {"text": "Режим бога для ", "color": "green"},
-    {"text": "%1$s ", "color": "aqua"},
-    {"text": "включён", "color": "dark_green", "bold": true}
+    {"text": "%1$s ", "color": "gold"},
+    {"text": "включён", "color": "gold"}
   ]},
   "ppe_essentials.god.disabled": {"text": "", "extra": [
     {"text": "Режим бога для ", "color": "green"},
-    {"text": "%1$s ", "color": "aqua"},
-    {"text": "выключен", "color": "red", "bold": true}
+    {"text": "%1$s ", "color": "gold"},
+    {"text": "выключен", "color": "gold"}
   ]},
   "ppe_essentials.god.target.enabled": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
-    {"text": "включил", "color": "dark_green", "bold": true},
+    {"text": "%1$s ", "color": "gold"},
+    {"text": "включил", "color": "gold"},
     {"text": " вам режим бога", "color": "green"}
   ]},
   "ppe_essentials.god.target.disabled": {"text": "", "extra": [
-    {"text": "%1$s ", "color": "aqua"},
-    {"text": "выключил", "color": "red", "bold": true},
+    {"text": "%1$s ", "color": "gold"},
+    {"text": "выключил", "color": "gold"},
     {"text": " вам режим бога", "color": "green"}
   ]}
 }

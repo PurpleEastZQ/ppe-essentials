@@ -168,7 +168,8 @@ public final class PpeCommands {
             }
         }
         if (value.isBlank()) {
-            throw new SimpleCommandExceptionType(Component.literal("Specify a warp name.")).create();
+            throw new SimpleCommandExceptionType(PpeLang.prefixedComponent(
+                    context.getSource().getPlayer(), "ppe_essentials.warp.name_required")).create();
         }
         return value;
     }
@@ -342,8 +343,8 @@ public final class PpeCommands {
                 new PendingRequest(requester.getUUID(), PpeCompat.server(requester).getTickCount() + secondsToTicks(timeoutSeconds))
         );
         send(target, type.key("request.target"), requester.getName());
-        sendRaw(target, prefixedRequestButtons(target, type));
-        send(target, type.key("request.commands"));
+        target.sendSystemMessage(requestButtons(target, type));
+        target.sendSystemMessage(PpeLang.component(target, type.key("request.commands")));
         bell(target);
         if (requester != target) {
             reply(source, type.key("request.sender"), target.getName(), timeoutSeconds);
@@ -558,7 +559,7 @@ public final class PpeCommands {
             line.append(Component.literal(command.display())
                     .withStyle(canShowAsAvailable(source, command) ? ChatFormatting.GOLD : ChatFormatting.RED));
         }
-        source.sendSuccess(() -> PpeLang.prefixed(line), false);
+        source.sendSuccess(() -> line, false);
     }
 
     private static HelpCommand helpCommand(String command) {
@@ -701,7 +702,7 @@ public final class PpeCommands {
         return true;
     }
 
-    private static MutableComponent prefixedRequestButtons(ServerPlayer player, TeleportRequestType type) {
+    private static MutableComponent requestButtons(ServerPlayer player, TeleportRequestType type) {
         MutableComponent message = Component.empty();
         message.append(PpeLang.component(player, "ppe_essentials.request.accept")
                 .withStyle(Style.EMPTY
@@ -712,7 +713,7 @@ public final class PpeCommands {
                 .withStyle(Style.EMPTY
                         .withClickEvent(PpeCompat.runCommandClick(type.commandWith(DENY_OPTION)))
                         .withHoverEvent(PpeCompat.showTextHover(PpeLang.component(player, "ppe_essentials.request.deny.tooltip")))));
-        return PpeLang.prefixed(message);
+        return message;
     }
 
     private static boolean commandAvailable(ServerPlayer player, String command) {
@@ -730,10 +731,6 @@ public final class PpeCommands {
 
     private static void send(ServerPlayer player, String key, Object... args) {
         player.sendSystemMessage(PpeLang.prefixedComponent(player, key, args));
-    }
-
-    private static void sendRaw(ServerPlayer player, Component component) {
-        player.sendSystemMessage(component);
     }
 
     private static void bell(ServerPlayer player) {

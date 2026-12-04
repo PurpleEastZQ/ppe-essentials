@@ -24,9 +24,7 @@ import java.util.regex.Pattern;
 public final class PpeLang {
     private static final Component PREFIX = Component.empty()
             .append(coloredLiteral("[", 0xAAAAAA))
-            .append(coloredLiteral("P", 0xF378F3))
-            .append(coloredLiteral("P", 0xF655C8))
-            .append(coloredLiteral("E", 0xF9329D))
+            .append(coloredLiteral("PPE", 0xF378F3))
             .append(coloredLiteral("] ", 0xAAAAAA));
 
     private static final Pattern ARGUMENT = Pattern.compile("%([1-9][0-9]*)\\$s");
