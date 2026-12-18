@@ -187,7 +187,7 @@ func run(ctx context.Context, address, configPath string) error {
 	if err := target.expectTeleportRequest(ctx, "tpa"); err != nil {
 		return err
 	}
-	if err := target.SendCommand("tpa -a"); err != nil {
+	if err := target.SendCommand("tpa -accept"); err != nil {
 		return err
 	}
 	if err := requester.waitAt(ctx, targetX, z); err != nil {
@@ -207,7 +207,7 @@ func run(ctx context.Context, address, configPath string) error {
 	if err := target.expectTeleportRequest(ctx, "tpahere"); err != nil {
 		return err
 	}
-	if err := target.SendCommand("tpahere -a"); err != nil {
+	if err := target.SendCommand("tpahere -accept"); err != nil {
 		return err
 	}
 	if err := target.waitAt(ctx, requesterX, z); err != nil {
@@ -274,8 +274,8 @@ func checkTeleportOptions(ctx context.Context, requester, target *player) error 
 		command string
 		options []string
 	}{
-		{"tpa", []string{"-a", "-auto", "-d"}},
-		{"tpahere", []string{"-a", "-d"}},
+		{"tpa", []string{"-a", "-accept", "-auto", "-d", "-deny"}},
+		{"tpahere", []string{"-a", "-accept", "-d", "-deny"}},
 	} {
 		reply, err := commandChat.SuggestCommandContext(ctx, nil, "/"+request.command+" -")
 		if err != nil {
@@ -289,21 +289,35 @@ func checkTeleportOptions(ctx context.Context, requester, target *player) error 
 		if !slices.Equal(options, request.options) {
 			return fmt.Errorf("unexpected /%s options: %v", request.command, options)
 		}
-		if err := requester.SendCommand(request.command + " PPE_TestB"); err != nil {
+		if err := target.SendCommand("tp PPE_TestA 32.5 100 32.5"); err != nil {
 			return err
 		}
-		if err := target.expectTeleportRequest(ctx, request.command); err != nil {
+		if err := target.SendCommand("tp @s 48.5 100 32.5"); err != nil {
 			return err
 		}
-		if err := target.SendCommand("execute store result score @s ppeTpaTest run " + request.command + " -d"); err != nil {
-			return err
-		}
-		receipt := "PPE test denied /" + request.command
-		if err := target.commandExpect(ctx, "execute if score @s ppeTpaTest matches 1 run tellraw @s "+fmt.Sprintf("%q", receipt), receipt); err != nil {
-			return err
+		for _, option := range []string{"-d", "-deny", "-a"} {
+			if err := requester.SendCommand(request.command + " PPE_TestB"); err != nil {
+				return err
+			}
+			if err := target.expectTeleportRequest(ctx, request.command); err != nil {
+				return err
+			}
+			response := request.command + " " + option
+			if err := target.SendCommand("execute store result score @s ppeTpaTest run " + response); err != nil {
+				return err
+			}
+			receipt := "PPE test completed /" + response
+			distance := "15.."
+			if option == "-a" {
+				distance = "..1"
+			}
+			check := fmt.Sprintf("execute if score @s ppeTpaTest matches 1 if entity @a[name=PPE_TestA,distance=%s] run tellraw @s %q", distance, receipt)
+			if err := target.commandExpect(ctx, check, receipt); err != nil {
+				return err
+			}
 		}
 	}
-	log.Print("PASS teleport command tree, Tab completion, and denial")
+	log.Print("PASS teleport command tree, Tab completion, and response aliases")
 	return nil
 }
 

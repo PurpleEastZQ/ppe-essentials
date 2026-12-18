@@ -2,7 +2,6 @@ package me.purpleeast.mods.ppe_essentials;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
@@ -56,7 +55,9 @@ import static me.purpleeast.mods.ppe_essentials.PpeCommandContext.reply;
  */
 public final class PpeCommands {
     private static final String ACCEPT_OPTION = "-a";
+    private static final String ACCEPT_ALIAS = "-accept";
     private static final String DENY_OPTION = "-d";
+    private static final String DENY_ALIAS = "-deny";
     private static final String AUTO_OPTION = "-auto";
     private static final int TELEPORT_SOUND_DELAY_TICKS = 1;
     private static final Map<UUID, Integer> RTP_COOLDOWNS = new HashMap<>();
@@ -87,10 +88,10 @@ public final class PpeCommands {
                         .then(Commands.literal("notice").executes(context -> resetNotice(context.getSource())))));
 
         dispatcher.register(command("repeat")
-                .then(Commands.argument("times", IntegerArgumentType.integer(1, 99))
-                        .executes(context -> repeat(context.getSource(), IntegerArgumentType.getInteger(context, "times"), null))
-                        .then(Commands.argument("command", StringArgumentType.greedyString())
-                                .executes(context -> repeat(context.getSource(), IntegerArgumentType.getInteger(context, "times"),
+                .then(Commands.argument("times", PpeCommandCompat.integer(1, 99))
+                        .executes((RepeatCommand) context -> repeat(context.getSource(), IntegerArgumentType.getInteger(context, "times"), null))
+                        .then(Commands.argument("command", PpeCommandCompat.greedyString())
+                                .executes((RepeatCommand) context -> repeat(context.getSource(), IntegerArgumentType.getInteger(context, "times"),
                                         StringArgumentType.getString(context, "command"))))));
         registerHome(dispatcher);
         registerWarp(dispatcher);
@@ -100,15 +101,17 @@ public final class PpeCommands {
     }
 
     private static void registerTeleportRequest(CommandDispatcher<CommandSourceStack> dispatcher, TeleportRequestType type) {
+        var accept = playerAction((source, player) -> respondToTeleportRequest(source, player, type, true));
+        var deny = playerAction((source, player) -> respondToTeleportRequest(source, player, type, false));
         var request = command(type.languagePrefix)
                 .executes(context -> openTeleportMenu(context.getSource().getPlayerOrException(), type))
                 .then(Commands.argument("player", EntityArgument.player())
                         .executes(context -> sendTeleportRequest(context.getSource(), context.getSource().getPlayerOrException(),
                                 EntityArgument.getPlayer(context, "player"), type)))
-                .then(Commands.literal(ACCEPT_OPTION)
-                        .executes(playerAction((source, player) -> respondToTeleportRequest(source, player, type, true))))
-                .then(Commands.literal(DENY_OPTION)
-                        .executes(playerAction((source, player) -> respondToTeleportRequest(source, player, type, false))));
+                .then(Commands.literal(ACCEPT_OPTION).executes(accept))
+                .then(Commands.literal(ACCEPT_ALIAS).executes(accept))
+                .then(Commands.literal(DENY_OPTION).executes(deny))
+                .then(Commands.literal(DENY_ALIAS).executes(deny));
         if (type == TeleportRequestType.TPA) {
             request.then(Commands.literal(AUTO_OPTION).executes(playerAction(PpeCommands::tpaAuto)));
         }
@@ -138,9 +141,9 @@ public final class PpeCommands {
                                                                         Command<CommandSourceStack> edit) {
         return Commands.literal(literal)
                 .executes(playerAction((source, player) -> warp(source, player, literal)))
-                .then(Commands.argument("name", StringArgumentType.greedyString())
-                        .requires(source -> !PpeConfig.commandEnabled(configKey) || canUse(source, configKey))
-                        .suggests((context, builder) -> suggestWarps(context, PpeConfig.commandEnabled(configKey)
+                .then(Commands.argument("name", PpeCommandCompat.greedyString())
+                        .requires(PpeCommandCompat.requirement(configKey, true))
+                        .suggests(PpeCommandCompat.warpSuggestions(builder -> PpeConfig.commandEnabled(configKey)
                                 ? builder : builder.createOffset(builder.getStart() - literal.length() - 1)))
                         .executes(context -> {
                             if (PpeConfig.commandEnabled(configKey)) {
@@ -153,8 +156,8 @@ public final class PpeCommands {
     }
 
     private static RequiredArgumentBuilder<CommandSourceStack, String> warpTeleportArgument() {
-        return Commands.argument("name", StringArgumentType.greedyString())
-                .suggests(PpeCommands::suggestWarps)
+        return Commands.argument("name", PpeCommandCompat.greedyString())
+                .suggests(PpeCommandCompat.warpSuggestions(builder -> builder))
                 .executes(context -> warp(context.getSource(), context.getSource().getPlayerOrException(), warpName(context)));
     }
 
@@ -191,7 +194,7 @@ public final class PpeCommands {
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> command(String name, String configKey) {
-        return Commands.literal(name).requires(source -> canUse(source, configKey));
+        return Commands.literal(name).requires(PpeCommandCompat.requirement(configKey, false));
     }
 
     @FunctionalInterface
@@ -212,15 +215,14 @@ public final class PpeCommands {
         }
     }
 
-    public static void rememberCommand(ParseResults<CommandSourceStack> command) {
-        var source = command.getContext().getSource();
-        if (!canUse(source, "repeat")
-                || ((CommandSourceStackAccessor) source).ppe$isSilent() || containsRepeat(command)) {
+    static void rememberCommand(CommandSourceStack source, String input, Command<?> command) {
+        if (command == null || command instanceof RepeatCommand || !canUse(source, "repeat")
+                || ((CommandSourceStackAccessor) source).ppe$isSilent()) {
             return;
         }
 
-        String original = normalizeCommand(command.getReader().getString());
-        if (!original.isBlank() && !command.getReader().canRead() && command.getContext().getLastChild().getCommand() != null) {
+        String original = normalizeCommand(input);
+        if (!original.isBlank()) {
             ServerPlayer owner = repeatHistoryOwner(source);
             if (owner != null) {
                 LAST_COMMANDS.put(owner.getUUID(), original);
@@ -531,11 +533,10 @@ public final class PpeCommands {
     private static int help(CommandSourceStack source) {
         reply(source, "ppe_essentials.help.header");
         sendHelpLine(source, "ppe_essentials.help.teleport",
-                playerHelpCommand("tpa"), new HelpCommand("tpa", TeleportRequestType.TPA.commandWith(ACCEPT_OPTION), true),
-                new HelpCommand("tpa", TeleportRequestType.TPA.commandWith(DENY_OPTION), true),
-                new HelpCommand("tpa", TeleportRequestType.TPA.commandWith(AUTO_OPTION), true),
-                playerHelpCommand("tpahere"), new HelpCommand("tpahere", TeleportRequestType.TPAHERE.commandWith(ACCEPT_OPTION), true),
-                new HelpCommand("tpahere", TeleportRequestType.TPAHERE.commandWith(DENY_OPTION), true),
+                playerHelpCommand("tpa"), TeleportRequestType.TPA.help(ACCEPT_OPTION, ACCEPT_ALIAS),
+                TeleportRequestType.TPA.help(DENY_OPTION, DENY_ALIAS), TeleportRequestType.TPA.help(AUTO_OPTION),
+                playerHelpCommand("tpahere"), TeleportRequestType.TPAHERE.help(ACCEPT_OPTION, ACCEPT_ALIAS),
+                TeleportRequestType.TPAHERE.help(DENY_OPTION, DENY_ALIAS),
                 playerHelpCommand("back"), playerHelpCommand("dback"), playerHelpCommand("tback"), playerHelpCommand("spawn"), playerHelpCommand("rtp"));
         sendHelpLine(source, "ppe_essentials.help.home",
                 playerHelpCommand("home"), new HelpCommand("sethome", "/home set", true),
@@ -609,15 +610,13 @@ public final class PpeCommands {
             return fail(source, "ppe_essentials.repeat.none");
         }
 
-        var commands = source.getServer().getCommands();
         var replay = source.withSuppressedOutput().withCallback(CommandResultCallback.EMPTY);
-        var parsed = commands.getDispatcher().parse(normalized, replay);
-        if (containsRepeat(parsed)) {
+        Runnable action = PpeCommandCompat.prepareReplay(replay, normalized);
+        if (action == null) {
             return fail(source, "ppe_essentials.repeat.blocked");
         }
-        Commands.validateParseResults(parsed);
         for (int i = 0; i < times; i++) {
-            commands.performCommand(parsed, normalized);
+            action.run();
         }
         return times;
     }
@@ -717,9 +716,7 @@ public final class PpeCommands {
     }
 
     private static boolean commandAvailable(ServerPlayer player, String command) {
-        CommandSourceStack source = player.createCommandSourceStack();
-        var node = PpeCompat.server(player).getCommands().getDispatcher().getRoot().getChild(command);
-        return node != null && node.canUse(source);
+        return PpeCommandCompat.commandAvailable(player.createCommandSourceStack(), command);
     }
 
     private static void teleportSounds(ServerPlayer first, ServerPlayer second) {
@@ -768,9 +765,9 @@ public final class PpeCommands {
         }
     }
 
-    private static CompletableFuture<Suggestions> suggestWarps(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
+    static CompletableFuture<Suggestions> suggestWarps(MinecraftServer server, SuggestionsBuilder builder) {
         String prefix = builder.getRemainingLowerCase();
-        for (String name : PpePlayerData.get(context.getSource().getServer()).warpNames()) {
+        for (String name : PpePlayerData.get(server).warpNames()) {
             String quoted = "\"" + name.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
             if (name.toLowerCase(Locale.ROOT).startsWith(prefix) || quoted.toLowerCase(Locale.ROOT).startsWith(prefix)) {
                 builder.suggest(quoted);
@@ -779,7 +776,7 @@ public final class PpeCommands {
         return builder.buildFuture();
     }
 
-    private static boolean canUse(CommandSourceStack source, String command) {
+    static boolean canUse(CommandSourceStack source, String command) {
         return PpeConfig.commandEnabled(command)
                 && PpeCompat.hasPermission(source, PpeConfig.commandPermission(command));
     }
@@ -818,17 +815,9 @@ public final class PpeCommands {
         return normalized;
     }
 
-    private static boolean containsRepeat(ParseResults<CommandSourceStack> parsed) {
-        var context = parsed.getContext();
-        var repeatNode = context.getSource().getServer().getCommands().getDispatcher().getRoot().getChild("repeat");
-        for (var branch = context; branch != null; branch = branch.getChild()) {
-            for (var node : branch.getNodes()) {
-                if (node.getNode() == repeatNode) {
-                    return true;
-                }
-            }
-        }
-        return false;
+    // The execution callback survives command tree copies and redirects such as /execute ... run.
+    @FunctionalInterface
+    interface RepeatCommand extends Command<CommandSourceStack> {
     }
 
     private static int secondsToTicks(int seconds) {
@@ -866,6 +855,10 @@ public final class PpeCommands {
 
         private String commandWith(String option) {
             return "/" + languagePrefix + " " + option;
+        }
+
+        private HelpCommand help(String... options) {
+            return new HelpCommand(languagePrefix, commandWith(String.join("|", options)), true);
         }
 
         private boolean movesRequester() {

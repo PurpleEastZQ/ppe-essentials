@@ -2,7 +2,6 @@ package me.purpleeast.mods.ppe_essentials;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.CommandEvent;
 import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -70,11 +69,6 @@ public final class PpeEvents {
         if (PpeMobGriefing.shouldPreventCreeperExplosionBlocks(event.getExplosion())) {
             event.getAffectedBlocks().clear();
         }
-    }
-
-    @SubscribeEvent
-    public static void onCommand(CommandEvent event) {
-        PpeCommands.rememberCommand(event.getParseResults());
     }
 
     @SubscribeEvent

@@ -19,7 +19,7 @@ PPE Essentials is a lightweight mod that adds useful commands (like /tpa /repeat
 
 ## Supported Versions
 
-- NeoForge / Fabric 1.21.1, 26.1.2, 26.2, 26.3
+- NeoForge / Fabric 1.21.1, 26.1.2, 26.2, 26.3, 26.4.1
 
 ## Commands
 
@@ -43,5 +43,5 @@ To build a single target:
 
 ```powershell
 .\gradlew.bat buildNeoForge --no-daemon --no-configuration-cache
-.\gradlew.bat buildFabric "-Ptarget_minecraft_version=26.3" --no-daemon --no-configuration-cache
+.\gradlew.bat buildFabric "-Ptarget_minecraft_version=26.4.1" --no-daemon --no-configuration-cache
 ```

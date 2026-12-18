@@ -19,6 +19,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permission;
 import net.minecraft.server.permissions.PermissionLevel;
+import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Abilities;
@@ -95,7 +96,11 @@ public final class PpeCompat {
     }
 
     public static boolean hasPermission(CommandSourceStack source, int level) {
-        return level <= 0 || source.permissions().hasPermission(commandPermission(level));
+        return hasPermission(source.permissions(), level);
+    }
+
+    static boolean hasPermission(PermissionSet permissions, int level) {
+        return level <= 0 || permissions.hasPermission(commandPermission(level));
     }
 
     public static void setMayFly(ServerPlayer player, boolean mayFly) {

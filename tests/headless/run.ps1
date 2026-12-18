@@ -2,7 +2,7 @@
 param(
     [ValidateSet('fabric', 'neoforge')]
     [string[]] $Loader = @('fabric', 'neoforge'),
-    [ValidateSet('26.1.2', '26.2', '26.3')]
+    [ValidateSet('26.1.2', '26.2', '26.3', '26.4.1')]
     [string] $MinecraftVersion = '26.3',
     [ValidateRange(1024, 65535)]
     [int] $Port = 25578,
@@ -18,7 +18,11 @@ $go = (Get-Command go -CommandType Application).Source
 $properties = ConvertFrom-StringData (Get-Content -LiteralPath (Join-Path $repo 'gradle.properties') -Raw)
 $profile = 'mc_' + ($MinecraftVersion -replace '\.', '_')
 $releaseVersions = $properties.mc_26_3_release_minecraft_versions.Split(',')
-$archiveVersion = "$($releaseVersions[0])-$($releaseVersions[-1])"
+$archiveVersion = if ($MinecraftVersion -in $releaseVersions) {
+    "$($releaseVersions[0])-$($releaseVersions[-1])"
+} else {
+    $MinecraftVersion
+}
 $work = Join-Path $repo "runs\headless\$([Guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Path $work -Force | Out-Null
 Write-Host "Test files and logs: $work"
@@ -35,7 +39,7 @@ try {
 foreach ($target in $Loader | Select-Object -Unique) {
     $artifact = Join-Path $repo "build\libs\ppe_essentials-$target-$archiveVersion-$($properties.mod_version).jar"
     if (!(Test-Path -LiteralPath $artifact -PathType Leaf)) {
-        throw "Build the shared $target JAR first: $artifact"
+        throw "Build the $target JAR first: $artifact"
     }
     $server = Join-Path $work $target
     $mods = New-Item -ItemType Directory -Path (Join-Path $server 'mods') -Force
@@ -106,6 +110,7 @@ foreach ($target in $Loader | Select-Object -Unique) {
         $deadline = [DateTime]::UtcNow.AddSeconds(30)
         $process.StandardInput.WriteLine('scoreboard objectives add ppeCompat dummy')
         $process.StandardInput.WriteLine('repeat 2 scoreboard players add #ppe ppeCompat 1')
+        $process.StandardInput.WriteLine('repeat 1 execute run repeat 1 scoreboard players add #ppe ppeCompat 1')
         $process.StandardInput.WriteLine('execute if score #ppe ppeCompat matches 2 run say PPE compatibility smoke')
         Wait-TestLog '\[Server\] PPE compatibility smoke' 'The test server did not execute /repeat.'
         $process.StandardInput.WriteLine('difficulty easy')

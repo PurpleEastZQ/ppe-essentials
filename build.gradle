@@ -10,9 +10,9 @@ buildscript {
 plugins {
     id 'java-library'
     id 'idea'
-    id 'net.neoforged.moddev' version '2.0.141' apply false
+    id 'net.neoforged.moddev' version '2.0.151' apply false
     id 'fabric-loom' version '1.11.8' apply false
-    id 'net.fabricmc.fabric-loom' version '1.16.3' apply false
+    id 'net.fabricmc.fabric-loom' version '1.20.2' apply false
 }
 
 version = mod_version
@@ -86,6 +86,7 @@ def effectiveFabricApiMinVersion = versionedProperty('fabric_api_min_version', '
 def effectiveParchmentMinecraftVersion = versionedProperty('parchment_minecraft_version', 'parchment_minecraft_version', target_minecraft_version)
 def effectiveParchmentMappingsVersion = versionedProperty('parchment_mappings_version', 'parchment_mappings_version', '')
 def compatibilityVersion = versionedProperty('compatibility_version', null, target_minecraft_version)
+def commandVersion = isMinecraftAtLeast(target_minecraft_version, 26, 4) ? '26.4.1' : '1.21.1'
 def versionSourceDirs = { String scope ->
     [compatibilityVersion, target_minecraft_version].unique().collect { "src/versions/${it}/${scope}" }
 }
@@ -263,7 +264,9 @@ tasks.matching { it.name in ['runClient', 'runClientRenderDoc'] }.configureEach 
 sourceSets {
     main {
         java {
-            setSrcDirs(['src/common/java', "src/loaders/${target_loader}/java"]
+            setSrcDirs(['src/common/java', "src/loaders/${target_loader}/java",
+                        "src/versions/${commandVersion}/commands/common/java",
+                        "src/versions/${commandVersion}/commands/${target_loader}/java"]
                     + (versionSourceDirs('common') + versionSourceDirs(target_loader)).collect { "${it}/java" })
             if (isFabric && !usesModernFabricBuild) {
                 srcDir 'src/loaders/fabric/legacy/java'
